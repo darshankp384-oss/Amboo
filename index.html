@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#000000">
+    <title>Shadow System: Monarch Evolution</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00d4ff;
+            --neon-purple: #a855f7;
+            --neon-red: #ff0000;
+        }
+
+        body { 
+            background-color: #000; 
+            color: #fff; 
+            font-family: 'Rajdhani', sans-serif; 
+            overflow-x: hidden; 
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent; 
+            user-select: none;
+            overscroll-behavior-y: contain;
+        }
+
+        .font-orbitron { font-family: 'Orbitron', sans-serif; }
+        .shadow-glow-blue { box-shadow: 0 0 15px rgba(0, 212, 255, 0.4); }
+        .shadow-glow-red { box-shadow: 0 0 20px rgba(255, 0, 0, 0.6); }
+        .shadow-glow-purple { box-shadow: 0 0 15px rgba(168, 85, 247, 0.4); }
+        .text-glow-blue { text-shadow: 0 0 10px rgba(0, 212, 255, 0.8); }
+        .text-glow-red { text-shadow: 0 0 10px rgba(255, 0, 0, 1); }
+        .bg-glass { background: rgba(10, 10, 15, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        
+        .safe-pb { padding-bottom: env(safe-area-inset-bottom); }
+        .safe-pt { padding-top: env(safe-area-inset-top); }
+
+        /* Scanline Penalty Effect */
+        .scanlines::after {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(255, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            z-index: 1000;
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-3px, 3px); }
+            40% { transform: translate(-3px, -3px); }
+            60% { transform: translate(3px, 3px); }
+            80% { transform: translate(3px, -3px); }
+            100% { transform: translate(0); }
+        }
+        .glitch-penalty { animation: glitch 0.15s infinite; }
+
+        @keyframes steam {
+            0% { opacity: 0; transform: translateY(0) scale(1); }
+            50% { opacity: 0.4; }
+            100% { opacity: 0; transform: translateY(-30px) scale(1.8); }
+        }
+        .animate-steam { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 100%; height: 30px; overflow: hidden; pointer-events: none; z-index: 5; }
+        .steam-particle { position: absolute; bottom: 0; left: var(--left); width: 12px; height: 12px; background: rgba(255, 0, 0, 0.25); border-radius: 50%; filter: blur(5px); animation: steam 2.5s infinite; animation-delay: var(--delay); }
+
+        .pot-container { clip-path: polygon(0 2%, 5% 2%, 5% 0, 95% 0, 95% 2%, 100% 2%, 100% 100%, 0 100%); }
+        
+        .intensity-meter-glow {
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+            background: linear-gradient(90deg, #300, #f00, #300);
+            background-size: 200% 100%;
+            animation: gradient-flow 3s linear infinite;
+        }
+
+        @keyframes gradient-flow {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-wave { animation: wave 4s linear infinite; }
+
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #1a1a1a; border-radius: 10px; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
